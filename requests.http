@@ -1,0 +1,47 @@
+### Health
+GET http://localhost:8080/health
+
+### List jobs
+GET http://localhost:8080/api/v1/jobs
+
+### Filter covering case bindings
+GET http://localhost:8080/api/v1/jobs?status=COVERING&bindingStyle=case
+
+### Create quoted job
+POST http://localhost:8080/api/v1/jobs
+Content-Type: application/json
+
+{
+  "title": "Studio Sketchbook",
+  "clientName": "Sam Ortega",
+  "bindingStyle": "longstitch",
+  "paperType": "cartridge",
+  "pageCount": 96,
+  "dueOn": "2026-09-01",
+  "status": "QUOTED",
+  "notes": "Soft cover with linen thread.",
+  "tags": ["sketch", "studio"]
+}
+
+### Sew
+POST http://localhost:8080/api/v1/jobs/{{jobId}}/sew
+
+### Cover
+POST http://localhost:8080/api/v1/jobs/{{jobId}}/cover
+
+### Finish
+POST http://localhost:8080/api/v1/jobs/{{jobId}}/finish
+
+### Deliver
+POST http://localhost:8080/api/v1/jobs/{{jobId}}/deliver
+
+### Update notes
+PUT http://localhost:8080/api/v1/jobs/{{jobId}}
+Content-Type: application/json
+
+{
+  "notes": "Boxed with tissue."
+}
+
+### Delete
+DELETE http://localhost:8080/api/v1/jobs/{{jobId}}
